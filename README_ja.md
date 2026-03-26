@@ -57,6 +57,7 @@ DeerFlowは、BytePlusが独自に開発したインテリジェント検索・�
       - [サンドボックスモード](#サンドボックスモード)
       - [MCPサーバー](#mcpサーバー)
       - [IMチャネル](#imチャネル)
+      - [LangSmithトレーシング](#langsmithトレーシング)
   - [Deep Researchからスーパーエージェントハーネスへ](#deep-researchからスーパーエージェントハーネスへ)
   - [コア機能](#コア機能)
     - [スキルとツール](#スキルとツール)
@@ -330,6 +331,21 @@ FEISHU_APP_SECRET=your_app_secret
 | `/help` | ヘルプを表示 |
 
 > コマンドプレフィックスのないメッセージは通常のチャットとして扱われ、DeerFlowがスレッドを作成して会話形式で応答します。
+
+#### LangSmithトレーシング
+
+DeerFlowには[LangSmith](https://smith.langchain.com)による可観測性が組み込まれています。有効にすると、すべてのLLM呼び出し、エージェント実行、ツール実行がトレースされ、LangSmithダッシュボードで確認できます。
+
+`.env`ファイルに以下を追加します：
+
+```bash
+LANGSMITH_TRACING=true
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+LANGSMITH_API_KEY=lsv2_pt_xxxxxxxxxxxxxxxx
+LANGSMITH_PROJECT=xxx
+```
+
+Dockerデプロイでは、トレーシングはデフォルトで無効です。`.env`で`LANGSMITH_TRACING=true`と`LANGSMITH_API_KEY`を設定して有効にします。
 
 ## Deep Researchからスーパーエージェントハーネスへ
 
